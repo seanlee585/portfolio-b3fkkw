@@ -95,9 +95,9 @@ http://localhost:5173/?review=1
 
 ### 누가 볼 수 있나
 
-- 저장소가 비공개여도 **배포된 사이트는 주소를 아는 사람이면 누구나** 볼 수 있습니다. GitHub Pages에서 사이트 자체를 로그인한 사람에게만 보여 주는 기능은 GitHub Enterprise Cloud를 쓰는 조직 계정에만 있습니다.
-- 그래서 이 사이트는 "주소를 받은 사람만 아는" 방식으로 둡니다. 검색 엔진이 색인하지 않도록 `noindex, nofollow, noarchive` 를 넣었고, 저장소 이름을 짐작하기 어렵게 지으면 주소를 추측해 들어오기도 어렵습니다.
-- 받은 사람이 주소를 다른 사람에게 전달하는 것은 막을 수 없습니다. 지원이 끝나면 **Settings → Pages → Unpublish site** 로 내릴 수 있습니다.
+- 배포된 사이트는 주소를 아는 사람이면 누구나 볼 수 있습니다. 저장소가 비공개여도 마찬가지입니다. 사이트 자체를 로그인한 사람에게만 보여 주는 기능은 GitHub Enterprise Cloud를 쓰는 조직 계정에만 있습니다.
+- 검색 엔진이 색인하지 않도록 `noindex, nofollow, noarchive` 를 넣었습니다.
+- 사이트를 내리려면 **Settings → Pages → Unpublish site** 를 누릅니다.
 
 ### 배포 경로
 
