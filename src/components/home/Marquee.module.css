@@ -1,0 +1,118 @@
+.wrap {
+  position: relative;
+  padding-block: clamp(28px, 4vw, 52px) clamp(20px, 3vw, 32px);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  overflow: hidden;
+}
+
+.row + .row {
+  margin-top: clamp(4px, 1vw, 12px);
+}
+
+.track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding-right: clamp(20px, 3vw, 44px);
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.star {
+  flex: none;
+  width: 0.34em;
+  height: 0.34em;
+  color: var(--accent);
+}
+
+/* 둘째 줄: 글자 테두리만 */
+.outline .item {
+  /* 테두리를 먼저 그리고 바탕색으로 속을 채운다 (가변 글꼴의 겹친 윤곽선이 비치지 않게) */
+  color: var(--surface);
+  -webkit-text-stroke: 2.4px var(--muted);
+  paint-order: stroke fill;
+}
+
+.outline .star {
+  color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: clamp(16px, 2.4vw, 28px);
+  min-height: 36px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.toggle:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* 움직임을 끄면 흐르는 띠 대신 줄바꿈되는 목록으로 보여 준다 */
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    overflow: visible;
+    padding-inline: var(--pad);
+  }
+
+  .track {
+    width: auto;
+    flex: 1;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .group:not([data-copy='0']) {
+    display: none;
+  }
+
+  .item {
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+}

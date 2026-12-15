@@ -1,0 +1,120 @@
+.nav {
+  margin-top: clamp(40px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.inner {
+  padding-block: clamp(40px, 6vw, 88px);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 24px);
+  padding-block: 8px;
+  border-radius: var(--radius-s);
+}
+
+.next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.next .kicker {
+  flex-direction: row-reverse;
+}
+
+.arrowWrap {
+  display: inline-flex;
+  color: var(--accent);
+  transition: transform 0.5s var(--ease);
+}
+
+.link:hover .arrowWrap[data-kind='prev'],
+.link:focus-visible .arrowWrap[data-kind='prev'] {
+  transform: translateX(-8px);
+}
+
+.link:hover .arrowWrap[data-kind='next'],
+.link:focus-visible .arrowWrap[data-kind='next'] {
+  transform: translateX(8px);
+}
+
+/* 큰 제목 링크 */
+.name {
+  font-size: clamp(1.625rem, 1rem + 2.8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+  transition: color 0.35s var(--ease);
+}
+
+.link:hover .name {
+  color: var(--accent);
+}
+
+.no {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.backRow {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-weight: 600;
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.back:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 720px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .link {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+}

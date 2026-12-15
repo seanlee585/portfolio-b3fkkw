@@ -1,0 +1,109 @@
+/* ───────── 넓은 화면: 왼쪽 고정 목차 ───────── */
+.nav {
+  position: sticky;
+  top: calc(var(--top-offset) + 32px);
+  align-self: start;
+}
+
+.list {
+  position: relative;
+  display: grid;
+  border-left: 1px solid var(--line);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 6px 12px 6px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.link:hover,
+.link[aria-current] {
+  color: var(--ink);
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.link[aria-current] .index {
+  color: var(--accent);
+}
+
+/* 현재 섹션 표시 막대 */
+.marker {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: var(--marker-h, 44px);
+  background: var(--accent);
+  transform: translateY(var(--marker-y, 0));
+  transition:
+    transform 0.5s var(--ease),
+    height 0.5s var(--ease);
+  pointer-events: none;
+}
+
+/* ───────── 좁은 화면: 헤더 아래 가로 스크롤 탭 ───────── */
+@media (max-width: 1023px) {
+  .nav {
+    top: var(--top-offset);
+    z-index: 20;
+    margin-inline: calc(var(--pad) * -1);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-block: 1px solid var(--line);
+  }
+
+  .list {
+    display: flex;
+    gap: 4px;
+    padding-inline: var(--pad);
+    border-left: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .list > li {
+    flex: none;
+  }
+
+  .link {
+    gap: 8px;
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .marker {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: var(--marker-w, 0);
+    height: 2px;
+    transform: translateX(var(--marker-x, 0));
+    transition:
+      transform 0.5s var(--ease),
+      width 0.5s var(--ease);
+  }
+}

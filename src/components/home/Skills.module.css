@@ -1,0 +1,59 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-mid);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.groups {
+  display: grid;
+  gap: 22px;
+  margin: clamp(28px, 3.6vw, 48px) 0 0;
+}
+
+.groupName {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.8125rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.extra {
+  margin-top: clamp(36px, 4.4vw, 56px);
+}
+
+.subheading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.rowItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.year {
+  flex: none;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,105 @@
+/* 구조도. 원본 SVG 의 글자 크기와 선 굵기를 그대로 쓰고, 색만 --dg-* 토큰으로 연결한다 */
+.flow {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.flow text {
+  fill: var(--dg-ink);
+  font-size: 22px;
+  letter-spacing: -0.65px;
+}
+
+.flow .h {
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.flow .tag {
+  fill: var(--dg-tag);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.flow .sub {
+  fill: var(--dg-sub);
+  font-size: 21px;
+}
+
+.flow .onStrong {
+  fill: var(--dg-on-strong);
+}
+
+.flow .onStrongAccent {
+  fill: var(--dg-on-strong-accent);
+}
+
+.canvas {
+  fill: var(--dg-bg);
+}
+
+.plain {
+  fill: var(--dg-box);
+  stroke: var(--dg-box-line);
+  stroke-width: 1.5;
+}
+
+.em {
+  fill: var(--dg-em);
+  stroke: var(--dg-em-line);
+  stroke-width: 1.5;
+}
+
+.strong {
+  fill: var(--dg-strong);
+}
+
+.rule {
+  fill: none;
+  stroke: var(--dg-rule);
+  stroke-width: 2;
+}
+
+.line {
+  fill: none;
+  stroke: var(--dg-line);
+  stroke-width: 2.6;
+}
+
+.loop {
+  stroke: var(--dg-loop);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+
+.head {
+  fill: var(--dg-line);
+}
+
+.headLoop {
+  fill: var(--dg-loop);
+}
+
+/* ───────── 확인 필요 표시 (검토 모드에서만 붙는다) ───────── */
+.flow .draft {
+  fill: var(--draft-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+/* 강조(연녹색) 상자 안에서는 대비가 모자라지 않게 한 단계 짙은 값을 쓴다 */
+.flow .em ~ text .draft,
+.flow .em ~ text.draft {
+  fill: var(--draft-ink-on-tint, var(--draft-ink));
+}
+
+.lineDraft {
+  stroke: var(--draft-ink);
+}
+
+.headDraft {
+  fill: var(--draft-ink);
+}

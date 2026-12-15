@@ -1,0 +1,111 @@
+.blobs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* blur 필터 대신 방사형 그라데이션으로 번짐을 만든다(그리기 비용이 훨씬 낮다) */
+.blob {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--color) 0%, transparent 68%);
+  opacity: var(--blob-opacity);
+  will-change: transform;
+  animation: var(--path) var(--time) ease-in-out infinite alternate;
+}
+
+.b1 {
+  --color: var(--blob-1);
+  --size: clamp(320px, 46vw, 760px);
+  --path: drift-a;
+  --time: 26s;
+  top: -14%;
+  left: -8%;
+}
+
+.b2 {
+  --color: var(--blob-2);
+  --size: clamp(260px, 34vw, 560px);
+  --path: drift-b;
+  --time: 32s;
+  top: -18%;
+  right: -4%;
+}
+
+.b3 {
+  --color: var(--blob-3);
+  --size: clamp(300px, 40vw, 660px);
+  --path: drift-c;
+  --time: 30s;
+  top: 30%;
+  left: 34%;
+}
+
+.b4 {
+  --color: var(--blob-4);
+  --size: clamp(240px, 30vw, 500px);
+  --path: drift-d;
+  --time: 36s;
+  bottom: -22%;
+  right: 6%;
+}
+
+.contact .b1 {
+  top: -30%;
+  left: -12%;
+}
+
+.contact .b3 {
+  top: 20%;
+  left: 40%;
+}
+
+.contact .b4 {
+  bottom: -30%;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14%, 18%, 0) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-18%, 22%, 0) scale(0.92);
+  }
+}
+
+@keyframes drift-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(-22%, -16%, 0) scale(1.2);
+  }
+}
+
+@keyframes drift-d {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-16%, -20%, 0) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}

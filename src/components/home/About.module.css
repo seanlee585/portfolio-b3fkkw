@@ -1,0 +1,38 @@
+.section {
+  padding-block: var(--section-gap);
+}
+
+.head {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.statement {
+  margin-top: clamp(40px, 6vw, 96px);
+  max-width: 24em;
+  font-size: clamp(1.5rem, 1rem + 2.3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.045em;
+}
+
+.stats {
+  margin-top: clamp(64px, 9vw, 136px);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(56px, 7vw, 112px);
+  margin-top: clamp(72px, 10vw, 152px);
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

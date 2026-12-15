@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# 작업용 원본 자료. 저장소에는 올리지 않는다.
+source/
+
+# 브라우저 도구가 남기는 기록
+.playwright-mcp/
+.omc/

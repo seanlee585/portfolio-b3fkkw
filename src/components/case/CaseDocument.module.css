@@ -1,0 +1,175 @@
+/* 인쇄용 문서. 원본 HTML 의 수치를 그대로 옮겼다 (밝은 문서, 폭 1080px) */
+.doc {
+  width: 1080px;
+  padding: 44px 54px;
+  background: #fff;
+  color: #142f30;
+  font: 16px/1.6 var(--font-sans);
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+  text-align: left;
+}
+
+.doc p {
+  margin: 0;
+  color: #334b4e;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #066e5d;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid;
+  padding-bottom: 13px;
+}
+
+.title {
+  margin: 20px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.065em;
+}
+
+.doc p.summary {
+  font-size: 18px;
+  color: #006854;
+  font-weight: bold;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  margin-top: 17px;
+  align-items: baseline;
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+  color: #006854;
+}
+
+.sep {
+  padding-top: 16px;
+  border-top: 1px solid #d2dfdc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 22px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.grid article {
+  border-top: 2px solid #8ac5b6;
+  padding-top: 9px;
+}
+
+.grid h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+}
+
+.figure {
+  margin: 20px 0 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 12px 0 7px;
+}
+
+.metric {
+  padding: 12px 18px;
+  background: #eff6f4;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.value {
+  display: block;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.value em {
+  color: #00745e;
+  font-style: normal;
+  font-size: 17px;
+}
+
+.doc p.note {
+  font-size: 14px;
+  color: #4c6164;
+}
+
+/* ───────── A4 한 쪽 ───────── */
+.sheet {
+  break-inside: avoid;
+}
+
+.sheetInner {
+  width: 1080px;
+}
+
+/* /print: 화면 폭에 맞춰 줄여서 미리 보여 준다 */
+.preview {
+  height: var(--preview-h, auto);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: var(--shadow-l);
+}
+
+.preview .sheetInner {
+  transform: scale(var(--preview, 1));
+  transform-origin: 0 0;
+}
+
+/* 케이스 스터디 페이지: 화면 밖에 두고 높이만 잰다 */
+.hidden {
+  position: fixed;
+  left: -300vw;
+  top: 0;
+  width: 1080px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media print {
+  .sheet {
+    height: auto !important;
+    overflow: visible !important;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+
+  .sheetInner {
+    transform: none !important;
+    zoom: var(--fit, 0.72);
+    /* 종이 가운데에 둔다 */
+    margin-inline: auto;
+  }
+}

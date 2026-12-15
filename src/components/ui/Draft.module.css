@@ -1,0 +1,13 @@
+/* 밝은 화면: 주황 글자 + 연한 배경 / 어두운 화면: 밝은 주황 글자 + 밑줄(배경 없음)
+   색과 밑줄 여부는 tokens.css 의 --draft-* 가 테마별로 정한다 */
+.on {
+  color: var(--draft-ink);
+  background: var(--draft-bg);
+  border-radius: 3px;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-line: var(--draft-line, none);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}

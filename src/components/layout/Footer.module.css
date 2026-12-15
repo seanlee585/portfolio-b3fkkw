@@ -1,0 +1,39 @@
+.footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 88px;
+  padding-block: 20px;
+  /* 오른쪽 아래의 "맨 위로" 버튼 자리 */
+  padding-right: calc(var(--pad) + 72px);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+}

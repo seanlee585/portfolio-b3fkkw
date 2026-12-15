@@ -1,0 +1,294 @@
+/* 두 테마 모두 짙은 바탕. 안쪽에서는 --wf-* 토큰을 일반 토큰 이름으로 다시 연결해 쓴다 */
+.section {
+  --ink: var(--wf-ink);
+  --muted: var(--wf-muted);
+  --line: var(--wf-line);
+  --line-strong: #3b4d4a;
+  --accent: var(--wf-accent);
+  --on-accent: var(--wf-on-accent);
+
+  position: relative;
+  background: var(--wf-bg);
+  color: var(--wf-ink);
+  padding-block: var(--section-gap);
+  overflow: hidden;
+}
+
+/* ───────── 기본: 세로로 쌓기 (모바일, 움직임 줄이기) ───────── */
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vw, 64px);
+  padding-inline: var(--pad);
+  max-width: calc(var(--maxw) + var(--pad) * 2);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.title {
+  margin-top: clamp(12px, 1.6vw, 20px);
+}
+
+.lead {
+  margin-top: clamp(20px, 2.6vw, 32px);
+  max-width: 26em;
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.flag {
+  margin-top: 16px;
+}
+
+.hint {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-l);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-card);
+  transition:
+    background-color 0.6s var(--ease),
+    border-color 0.6s var(--ease),
+    color 0.6s var(--ease);
+}
+
+.no {
+  font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+  /* 테두리 숫자: 테두리를 먼저 그리고 카드 바탕색으로 속을 채운다 */
+  color: var(--wf-card);
+  -webkit-text-stroke: 3px var(--line-strong);
+  paint-order: stroke fill;
+  transition:
+    color 0.6s var(--ease),
+    -webkit-text-stroke-color 0.6s var(--ease);
+}
+
+.name {
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+
+.body {
+  margin-top: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  transition: color 0.6s var(--ease);
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--wf-line);
+  font-weight: 600;
+  line-height: 1.6;
+  transition: border-color 0.6s var(--ease);
+}
+
+.exampleLabel {
+  color: var(--accent);
+  transition: color 0.6s var(--ease);
+}
+
+.principlesTitle {
+  color: var(--accent);
+}
+
+.principleList {
+  margin-top: 20px;
+}
+
+.principleList li {
+  padding: 20px 0;
+  border-top: 1px solid var(--wf-line);
+  font-size: clamp(1.125rem, 1rem + 0.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.035em;
+}
+
+.principleList li:last-child {
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.progress {
+  display: none;
+}
+
+/* ───────── 넓은 화면 + 움직임 허용: 고정 가로 스크롤 ───────── */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    /* 다른 섹션의 본문(.container)과 같은 왼쪽·오른쪽 선 */
+    --edge: max(var(--pad), calc((100vw - var(--maxw)) / 2));
+
+    height: 100vh;
+    height: 100svh;
+    padding-block: 0;
+  }
+
+  .track {
+    flex-direction: row;
+    align-items: stretch;
+    gap: clamp(20px, 2vw, 32px);
+    width: max-content;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: calc(var(--top-offset) + clamp(16px, 3vh, 40px)) var(--edge) clamp(84px, 11vh, 112px);
+    will-change: transform;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: none;
+    width: clamp(420px, 40vw, 600px);
+    padding-right: clamp(24px, 4vw, 72px);
+  }
+
+  .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: clamp(28px, 5vh, 56px);
+    color: var(--muted);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+  }
+
+  .hint svg {
+    animation: nudge 1.8s var(--ease) infinite;
+  }
+
+  .cards {
+    display: flex;
+    gap: inherit;
+  }
+
+  .card {
+    flex: none;
+    width: clamp(340px, 29vw, 440px);
+  }
+
+  /* 화면 가운데에 온 카드 */
+  .card[data-active='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .card[data-active='true'] .no {
+    color: var(--accent);
+    -webkit-text-stroke-color: var(--on-accent);
+  }
+
+  .card[data-active='true'] .body,
+  .card[data-active='true'] .exampleLabel {
+    color: var(--on-accent);
+  }
+
+  .card[data-active='true'] .example {
+    border-top-color: color-mix(in srgb, var(--on-accent) 30%, transparent);
+  }
+
+  .principles {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: none;
+    width: clamp(420px, 40vw, 600px);
+    padding-left: clamp(24px, 4vw, 72px);
+  }
+
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(28px, 4.5vh, 44px);
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 20px;
+    max-width: none;
+    /* 오른쪽 아래의 "맨 위로" 버튼과 겹치지 않게 비켜 둔다 */
+    padding-inline: var(--edge) max(var(--edge), 104px);
+  }
+
+  .progressTrack {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: var(--wf-line);
+  }
+
+  .progressBar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .counter {
+    flex: none;
+    color: var(--muted);
+  }
+}
+
+/* 세로가 낮은 화면에서는 큰 숫자를 줄여 카드 안에 글이 다 들어가게 한다 */
+@media (min-width: 901px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .no {
+    font-size: clamp(3.5rem, 12vh, 5.5rem);
+  }
+
+  .card {
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .example {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}

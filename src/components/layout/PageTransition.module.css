@@ -1,0 +1,36 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+.back {
+  background: var(--accent);
+}
+
+.front {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.label {
+  font-size: clamp(4rem, 2rem + 12vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--bg);
+  -webkit-text-stroke: 3px var(--accent);
+  paint-order: stroke fill;
+}

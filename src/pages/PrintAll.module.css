@@ -1,0 +1,193 @@
+.page {
+  padding-top: calc(var(--top-offset) + clamp(28px, 5vw, 64px));
+  padding-bottom: clamp(56px, 8vw, 120px);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: calc(1080px + var(--pad) * 2);
+}
+
+.heading {
+  font-size: var(--fs-mid);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+
+.help {
+  margin-top: 8px;
+  max-width: 40em;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* 화면에서는 종이처럼 쌓아 미리 보여 준다 */
+.sheets {
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+  max-width: calc(1080px + var(--pad) * 2);
+  margin: clamp(24px, 4vw, 48px) auto 0;
+  padding-inline: var(--pad);
+}
+
+/* ───────── 표지 (폭 1080px, 인쇄 배율 0.72 에서 A4 한 쪽) ───────── */
+.cover {
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  height: 1540px;
+  padding: 72px 72px 64px;
+  background: #fff;
+  color: #142f30;
+  font: 16px/1.6 var(--font-sans);
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+
+.coverHead {
+  display: flex;
+  justify-content: space-between;
+  color: #066e5d;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid;
+  padding-bottom: 13px;
+}
+
+.coverTitle {
+  margin-top: 150px;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.nameEn {
+  font-size: 20px;
+  font-weight: 500;
+  color: #4c6164;
+  letter-spacing: 0;
+}
+
+.headline {
+  margin: 8px 0 0;
+  font-size: 132px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  color: #103c3a;
+}
+
+.role {
+  margin-top: 28px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #006854;
+}
+
+.contacts {
+  display: grid;
+  gap: 6px;
+  margin: 36px 0 0;
+  font-size: 18px;
+}
+
+.contacts > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+
+.contacts dt {
+  color: #4c6164;
+}
+
+.contacts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.toc {
+  margin-top: auto;
+}
+
+.tocTitle {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d2dfdc;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #066e5d;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid #d2dfdc;
+}
+
+.tocNo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #00745f;
+  font-variant-numeric: tabular-nums;
+}
+
+.tocBody {
+  display: grid;
+  gap: 2px;
+}
+
+.tocBody b {
+  font-size: 22px;
+  letter-spacing: -0.05em;
+}
+
+.tocBody span {
+  font-size: 16px;
+  color: #334b4e;
+}
+
+.tocMetric {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #eff6f4;
+  font-size: 16px;
+  font-weight: 700;
+  color: #00745e;
+  white-space: nowrap;
+}
+
+@media print {
+  .page {
+    padding: 0;
+  }
+
+  .sheets {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}

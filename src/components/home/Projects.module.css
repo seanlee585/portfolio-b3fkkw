@@ -1,0 +1,162 @@
+.section {
+  padding-block: var(--section-gap);
+}
+
+.head {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.lead {
+  justify-self: end;
+  max-width: 26em;
+  margin-top: clamp(12px, 2vw, 28px);
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* 2열 엇갈림: 오른쪽 열을 --stagger 만큼 아래로 내린다 */
+.grid {
+  --stagger: clamp(72px, 11vw, 168px);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 5vw, 88px);
+  row-gap: clamp(56px, 8vw, 128px);
+  margin-top: clamp(56px, 8vw, 120px);
+}
+
+/* 카드 수가 짝수면 오른쪽 열이 내려간 만큼 아래에 자리를 둔다 */
+.grid[data-even='true'] {
+  padding-bottom: calc(var(--stagger) + 40px);
+}
+
+.item[data-col='right'] {
+  transform: translateY(var(--stagger));
+}
+
+.card {
+  display: block;
+  border-radius: var(--radius-l);
+}
+
+.card:focus-visible {
+  outline-offset: 8px;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 640 / 420;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%),
+    var(--surface-2);
+  overflow: hidden;
+}
+
+/* 마우스를 올리면 카드 안쪽이 살짝 확대된다 */
+.thumbInner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+.card:hover .thumbInner,
+.card:focus-visible .thumbInner {
+  transform: scale(1.05);
+}
+
+.metric {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.meta {
+  padding: clamp(18px, 2vw, 26px) 4px 0;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.8125rem;
+}
+
+.no {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.no::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: var(--line-strong);
+}
+
+.name {
+  margin-top: 10px;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.05em;
+  transition: color 0.35s var(--ease);
+}
+
+.card:hover .name {
+  color: var(--accent);
+}
+
+.oneLine {
+  margin-top: 8px;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.tags {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    --stagger: 0px;
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .item[data-col='right'] {
+    transform: none;
+  }
+
+  .lead {
+    justify-self: start;
+  }
+}

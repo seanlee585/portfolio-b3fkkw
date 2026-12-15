@@ -1,0 +1,37 @@
+.title {
+  font-size: var(--fs-section);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+}
+
+.outline {
+  color: var(--bg);
+  -webkit-text-stroke: 3px var(--line-strong);
+  paint-order: stroke fill;
+}
+
+/* 한 줄 */
+.row {
+  display: block;
+}
+
+/* 글자가 올라올 때 아래쪽이 잘려 보이도록 단어마다 가림막을 둔다.
+   한글 받침과 g·y 꼬리가 잘리지 않게 위아래로 여유를 준다 */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0.04em 0.16em;
+  margin: -0.12em -0.04em -0.16em;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.scrubWord {
+  will-change: opacity;
+}

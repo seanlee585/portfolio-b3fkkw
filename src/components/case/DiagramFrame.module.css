@@ -1,0 +1,157 @@
+.figure {
+  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  background: var(--dg-bg);
+  overflow: hidden;
+}
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.scroller:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
+.canvas {
+  cursor: zoom-in;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.captionText {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.swipe {
+  display: none;
+}
+
+.open,
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.open:hover,
+.close:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ───────── 전체 화면 확대 ───────── */
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.zoom[open] {
+  animation: zoom-in 0.45s var(--ease);
+}
+
+.zoomInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.zoomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.kbd {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  opacity: 0.75;
+}
+
+.zoomBody {
+  flex: 1;
+  display: grid;
+  overflow: auto;
+  padding: clamp(12px, 2.4vw, 40px);
+}
+
+.zoomBody:focus-visible {
+  outline-offset: -4px;
+}
+
+.zoomCanvas {
+  width: 100%;
+  min-width: 1040px;
+  max-width: min(1760px, calc((100dvh - 180px) * 2.3));
+  margin: auto;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ───────── 좁은 화면: 가로로 밀어 보기 ───────── */
+@media (max-width: 900px) {
+  .canvas {
+    min-width: 860px;
+  }
+
+  .swipe {
+    display: inline;
+  }
+}
+
+@media (max-width: 480px) {
+  .kbd {
+    display: none;
+  }
+}

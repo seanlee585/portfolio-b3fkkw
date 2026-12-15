@@ -1,0 +1,135 @@
+/* ───────── 테마와 무관한 토큰 ───────── */
+:root {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --fs-hero: clamp(2.6rem, 1rem + 6.4vw, 7.25rem);
+  --fs-section: clamp(3rem, 1.2rem + 7.4vw, 8.5rem);
+  --fs-mid: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --tracking-display: -0.055em;
+  --tracking-body: -0.012em;
+
+  --maxw: 1280px;
+  --pad: clamp(16px, 4.5vw, 56px);
+  --radius-s: 8px;
+  --radius-l: 20px;
+  --header-h: 72px;
+  --banner-h: 0px;
+  --top-offset: calc(var(--header-h) + var(--banner-h));
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-gap: clamp(96px, 12vw, 200px);
+
+  /* 색 번짐 */
+  --blob-1: #1f8f7a;
+  --blob-2: #9aefd7;
+  --blob-3: #3b6fd6;
+  --blob-4: #e9c46a;
+
+  /* 확인 필요 표시 (?review=1 에서만 쓰인다) */
+  --draft-ink: #c2410c;
+  --draft-bg: #fff0e4;
+}
+
+/* ───────── 어두운 화면 (기본) ───────── */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0e1413;
+  --surface: #16201f;
+  --surface-2: #1c2827;
+  --ink: #e8efed;
+  --muted: #93a8a5;
+  --line: #24302f;
+  --line-strong: #3b4d4a;
+  --accent: #9aefd7;
+  --on-accent: #0b2a27;
+  --accent-soft: rgba(154, 239, 215, 0.1);
+  --header-bg: rgba(14, 20, 19, 0.72);
+  --blob-opacity: 0.3;
+  --shadow-l: 0 32px 80px -32px rgba(0, 0, 0, 0.7);
+
+  /* 일하는 방식: 두 테마 모두 짙은 바탕 */
+  --wf-bg: #090d0c;
+  --wf-card: #131c1b;
+  --wf-line: #243230;
+  --wf-ink: #e8efed;
+  --wf-muted: #93a8a5;
+  --wf-accent: #9aefd7;
+  --wf-on-accent: #0b2a27;
+
+  /* 구조도 */
+  --dg-bg: #121a19;
+  --dg-box: #1a2524;
+  --dg-box-line: #31423f;
+  --dg-em: #163b34;
+  --dg-em-line: #2a6557;
+  --dg-strong: #9aefd7;
+  --dg-on-strong: #0b2a27;
+  --dg-on-strong-accent: #00594a;
+  --dg-ink: #e8efed;
+  --dg-sub: #a9bcb9;
+  --dg-tag: #9aefd7;
+  --dg-line: #7ea39d;
+  --dg-loop: #9aefd7;
+  --dg-rule: #31423f;
+
+  --draft-ink: #ffb37a;
+  --draft-bg: transparent;
+  --draft-line: underline;
+}
+
+/* ───────── 밝은 화면 ───────── */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f1f6f5;
+  --surface: #ffffff;
+  --surface-2: #e7efed;
+  --ink: #142f30;
+  --muted: #4c6164;
+  --line: #d2dfdc;
+  --line-strong: #a9c0bb;
+  --accent: #00745f;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(0, 116, 95, 0.08);
+  --header-bg: rgba(241, 246, 245, 0.78);
+  --blob-opacity: 0.7;
+  --shadow-l: 0 32px 80px -40px rgba(20, 47, 48, 0.35);
+
+  --wf-bg: #0e1413;
+  --wf-card: #16201f;
+  --wf-line: #26332f;
+  --wf-ink: #e8efed;
+  --wf-muted: #93a8a5;
+  --wf-accent: #9aefd7;
+  --wf-on-accent: #0b2a27;
+
+  --dg-bg: #f1f6f5;
+  --dg-box: #ffffff;
+  --dg-box-line: #c8dad7;
+  --dg-em: #d9f4e9;
+  --dg-em-line: #b9e6d2;
+  --dg-strong: #103c3a;
+  --dg-on-strong: #ffffff;
+  --dg-on-strong-accent: #9aefd7;
+  --dg-ink: #153534;
+  --dg-sub: #455f60;
+  --dg-tag: #00745f;
+  --dg-line: #58837e;
+  --dg-loop: #00745f;
+  --dg-rule: #c8dad7;
+
+  --draft-ink: #c2410c;
+  --draft-ink-on-tint: #b23a0a; /* 연녹색 상자 위에서도 4.5:1 을 넘기기 위한 한 단계 짙은 값 */
+  --draft-bg: #fff0e4;
+  --draft-line: none;
+}

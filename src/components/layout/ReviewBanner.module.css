@@ -1,0 +1,122 @@
+/* 검토 모드 안내 띠. 두 테마 모두 같은 짙은 바탕을 쓴다 */
+.banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  height: var(--banner-h);
+  padding-inline: var(--pad);
+  background: #103c3a;
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.legend {
+  flex: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #fff0e4;
+  color: #c2410c;
+  font-weight: 700;
+}
+
+.counts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.countsLabel {
+  flex: none;
+  color: #b9d6d0;
+}
+
+.list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.count b {
+  color: #ffb37a;
+  font-weight: 700;
+}
+
+.count:hover {
+  border-color: #9aefd7;
+  background: rgb(154 239 215 / 0.14);
+}
+
+.off {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #9aefd7;
+  color: #9aefd7;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.off:hover {
+  background: #9aefd7;
+  color: #0b2a27;
+}
+
+.banner :focus-visible {
+  outline-color: #9aefd7;
+}
+
+@media (max-width: 720px) {
+  .banner {
+    justify-content: space-between;
+  }
+
+  .countsLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .legend {
+    font-size: 0.75rem;
+  }
+
+  .count {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}

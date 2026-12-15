@@ -1,0 +1,99 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--top-offset) + clamp(28px, 5vw, 64px));
+  padding-bottom: clamp(40px, 6vw, 88px);
+  overflow: hidden;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.back svg {
+  transition: transform 0.4s var(--ease);
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.back:hover svg {
+  transform: translateX(-4px);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: clamp(16px, 3vw, 44px);
+  margin-top: clamp(20px, 3.2vw, 44px);
+}
+
+/* 큰 번호: 테두리만 있는 숫자 */
+.no {
+  display: block;
+  font-size: clamp(6rem, 2rem + 15vw, 15rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  /* 테두리를 먼저 그리고 바탕색으로 속을 채운다 (겹친 윤곽선이 비치지 않게) */
+  color: var(--bg);
+  -webkit-text-stroke: 4px var(--accent);
+  paint-order: stroke fill;
+}
+
+.meta {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 0.4em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.context {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.title {
+  max-width: 17em;
+  margin-top: clamp(24px, 3.4vw, 48px);
+  font-size: clamp(2rem, 1.05rem + 3.9vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: var(--tracking-display);
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.1em 0.05em 0.14em;
+  margin: -0.1em -0.05em -0.14em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 44px);
+}

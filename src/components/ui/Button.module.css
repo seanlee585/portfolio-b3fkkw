@@ -1,0 +1,84 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+/* 아래에서 차오르는 채움 */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: translateY(0);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.primary::before {
+  background: var(--accent);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  color: var(--on-accent);
+}
+
+.ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ghost::before {
+  background: var(--ink);
+}
+
+.ghost:hover,
+.ghost:focus-visible {
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.label {
+  position: relative;
+}
+
+.arrow {
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  transform: translateX(4px);
+}
